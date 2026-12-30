@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#3d0a1f">
+  <title>❤️</title>
+  <link rel="stylesheet" href="css/style.css?v=35">
+</head>
+<body dir="rtl">
+  <!-- الكلام والصور كلها في js/config.js -->
+  <canvas id="confettiCanvas"></canvas>
+  <audio id="bgMusic" preload="metadata"></audio>
+
+  <!-- الشاشة 1: الظرف -->
+  <div id="screen1" class="screen active">
+    <div class="open-text" id="openText" data-text="open_it"></div>
+    <div class="premium-envelope" id="envelopeBtn" role="button" aria-label="Open envelope" onclick="openEnvelope()"></div>
+  </div>
+
+  <!-- الشاشة 2: الجواب -->
+  <div id="screen2" class="screen">
+    <div class="floating-hearts" id="hearts2"></div>
+    <div class="letter-container letter-premium">
+      <div class="paper" id="letterPaper">
+        <div class="paper-title" data-text="letter_title"></div>
+        <div class="paper-text" id="letterBody"></div>
+        <button type="button" class="btn btn-next-soft" id="letterNextBtn" data-text="next" onclick="goToScreen(3)"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الشاشة 3: كلمة السر -->
+  <div id="screen3" class="screen">
+    <svg class="heart-lock" viewBox="0 0 160 180" aria-hidden="true">
+      <defs>
+        <radialGradient id="lockFill" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#a3283a"/><stop offset="1" stop-color="#4a0a14"/></radialGradient>
+        <radialGradient id="lockGlow"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle class="glow" cx="80" cy="115" r="100" fill="url(#lockGlow)"/>
+      <path class="shackle" d="M52 92V52a28 28 0 0 1 56 0v40" fill="none" stroke="#c6a365" stroke-width="13" stroke-linecap="round"/>
+      <path d="M80 172C45 150 14 126 14 98c0-20 15-33 33-33 14 0 26 8 33 20 7-12 19-20 33-20 18 0 33 13 33 33 0 28-31 52-66 74z" fill="url(#lockFill)" stroke="#c6a365" stroke-width="4"/>
+      <circle cx="80" cy="110" r="10" fill="#f5d890"/><path d="M75 114h10l4 24H71z" fill="#f5d890"/>
+    </svg>
+    <div class="password-panel">
+      <div class="secret-label" data-text="enter_secret"></div>
+      <input type="text" class="password-input" id="passwordInput" data-placeholder="password_placeholder" autocomplete="off">
+      <div class="error-msg" id="errorMsg" data-text="password_wrong"></div>
+      <button type="button" class="btn btn-open-it" data-text="open_btn" onclick="checkPassword()"></button>
+    </div>
+  </div>
+
+  <!-- الشاشة 4: الموقع -->
+  <div id="screen4" class="screen">
+    <div class="page" id="page1">
+    <div class="story-header">
+      <div class="story-title" data-text="our_story"></div>
+      <div class="names"><span id="myName"></span> <span class="heart">♥</span> <span id="herName"></span></div>
+      <div class="story-subtitle" data-text="story_subtitle"></div>
+    </div>
+
+    <!-- our_beginning -->
+    <div class="free-section">
+      <div class="card-title" data-text="our_beginning"></div>
+      <div class="card-line"></div>
+      <div class="counter-grid">
+        <div class="counter-box"><div class="counter-value" id="days">0</div><div class="counter-label" data-text="day"></div></div>
+        <div class="counter-box"><div class="counter-value" id="hours">0</div><div class="counter-label" data-text="hour"></div></div>
+        <div class="counter-box"><div class="counter-value" id="minutes">0</div><div class="counter-label" data-text="minute"></div></div>
+        <div class="counter-box"><div class="counter-value" id="seconds">0</div><div class="counter-label" data-text="second"></div></div>
+      </div>
+      <div class="counter-text" data-text="counter_text"></div>
+    </div>
+
+    <!-- important_dates -->
+    <div class="free-section timeline-section">
+      <div class="card-title" data-text="important_dates"></div>
+      <div class="card-line"></div>
+      <div id="datesList"></div>
+    </div>
+
+    <!-- الهدية: بتفتح الشات -->
+    <div class="free-section gift-section">
+      <button type="button" class="gift" id="giftBtn">
+        <svg viewBox="0 0 120 112" aria-hidden="true">
+          <rect x="18" y="52" width="84" height="54" rx="6" fill="#a82249"/>
+          <rect x="52" y="52" width="16" height="54" fill="#ffc2d1"/>
+          <g class="gift-lid">
+            <rect x="11" y="34" width="98" height="22" rx="5" fill="#c22f57"/>
+            <rect x="51" y="34" width="18" height="22" fill="#ffd9e2"/>
+            <path d="M60 34C48 6 22 10 26 23c3 10 20 12 34 11zM60 34C72 6 98 10 94 23c-3 10-20 12-34 11z" fill="#ffc2d1" stroke="#e8899f" stroke-width="2"/>
+            <circle cx="60" cy="32" r="7" fill="#e8899f"/>
+          </g>
+        </svg>
+        <span id="giftLabel"></span>
+      </button>
+    </div>
+
+    <!-- الصور -->
+    <div class="polaroid-section">
+      <div class="polaroid-title" data-text="memories"></div>
+      <div class="collage" id="polaroidStack"></div>
+    </div>
+
+    <div class="free-section more-box"><button type="button" class="btn more-btn" data-text="more_btn" onclick="showPage(2)"></button></div>
+    </div>
+
+    <div class="page" id="page2" hidden>
+    <button type="button" class="back-btn" data-text="back_btn" onclick="showPage(1)"></button>
+
+    <!-- details_title -->
+    <div class="free-section">
+      <div class="card-title" data-text="details_title"></div>
+      <div class="card-line"></div>
+      <ul class="details-list" id="detailsList"></ul>
+    </div>
+
+    <!-- why_love -->
+    <div class="free-section">
+      <div class="card-title" data-text="why_love"></div>
+      <div class="card-line"></div>
+      <div class="reasons-grid" id="reasonsGrid"></div>
+    </div>
+
+    <!-- open_when -->
+    <div class="free-section">
+      <div class="card-title" data-text="open_when"></div>
+      <div class="card-line"></div>
+      <div class="open-when-list" id="openWhenList"></div>
+    </div>
+
+    <!-- dreams -->
+    <div class="free-section">
+      <div class="card-title" data-text="dreams"></div>
+      <div class="card-line"></div>
+      <ul class="dreams-list" id="dreamsList"></ul>
+    </div>
+
+    <!-- map_title -->
+    <div class="free-section">
+      <div class="card-title" data-text="map_title"></div>
+      <div class="card-line"></div>
+      <div class="map-container" id="map"></div>
+      <div class="map-info">
+        <div class="map-info-title" data-text="map_tap"></div>
+        <div class="map-info-text" data-text="map_tap_sub"></div>
+      </div>
+      <div class="map-hint" data-text="map_hint"></div>
+    </div>
+
+    <!-- secret_title -->
+    <div class="free-section">
+      <div class="card-title" data-text="secret_title"></div>
+      <div class="card-line"></div>
+      <div class="secret-lock" id="secretLock">
+        <div class="secret-lock-icon"></div>
+        <div class="secret-hint" id="secretHint"></div>
+        <input type="text" class="secret-input" id="secretInput" data-placeholder="secret_placeholder" autocomplete="off">
+        <div class="secret-error" id="secretError" data-text="secret_error"></div>
+        <button type="button" class="btn" data-text="secret_open" onclick="checkSecret()"></button>
+      </div>
+      <div class="secret-content paper" id="secretContent"><div class="paper-text" id="secretText"></div></div>
+    </div>
+
+    </div>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="close">×</button>
+      <img id="lightboxImg" alt="" hidden>
+      <video id="lightboxVideo" controls playsinline hidden></video>
+    </div>
+  </div>
+
+  <!-- الشات -->
+  <div class="chat-overlay" id="chatOverlay" hidden>
+    <div class="chat">
+      <div class="chat-head">
+        <span class="chat-avatar" id="chatAvatar"></span><b id="chatName"></b>
+        <button type="button" class="chat-close" id="chatClose" aria-label="close">×</button>
+      </div>
+      <div class="chat-body">
+        <div class="msg" id="longText"></div>
+        <div class="vn-row vn-out">
+          <div class="vn-bubble vn-mine" id="vnBubble0" onclick="toggleVoiceNote(0)">
+            <button type="button" class="vn-play" aria-label="play"></button>
+            <div class="vn-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="vn-meta"><span class="vn-dur" id="vnDur0">0:00</span></div>
+          </div>
+          <div class="vn-avatar vn-avatar-me">M</div>
+        </div>
+        <div class="vn-label vn-label-out" id="vnLabel0"></div>
+        <div class="vn-row vn-in">
+          <div class="vn-avatar vn-avatar-her">E</div>
+          <div class="vn-bubble vn-hers" id="vnBubble1" onclick="toggleVoiceNote(1)">
+            <button type="button" class="vn-play" aria-label="play"></button>
+            <div class="vn-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="vn-meta"><span class="vn-dur" id="vnDur1">0:00</span></div>
+          </div>
+        </div>
+        <div class="vn-label vn-label-in" id="vnLabel1"></div>
+      </div>
+    </div>
+    <audio id="voiceAudio0" preload="metadata"></audio>
+    <audio id="voiceAudio1" preload="metadata"></audio>
+  </div>
+
+  <!-- المشغّل الثابت -->
+  <div class="mini-player" id="miniPlayer">
+    <div class="mp-info">
+      <div class="mp-top">
+        <div class="mp-eq"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="mp-count" id="mpCount"></span>
+        <span class="mp-title" id="mpTitle" dir="rtl"></span>
+      </div>
+      <input type="range" class="mp-range" id="songRange" min="0" max="100" value="0" step="0.1" dir="rtl" aria-label="progress">
+      <div class="mp-times"><span id="songDuration">0:00</span><span id="songCurrent">0:00</span></div>
+    </div>
+    <button type="button" class="mp-skip mp-next" id="mpNext" aria-label="next"></button>
+    <button type="button" class="mp-play" id="songPlayBtn" aria-label="play"></button>
+    <button type="button" class="mp-skip mp-prev" id="mpPrev" aria-label="previous"></button>
+    <img class="mp-cover" id="mpCover" alt="">
+  </div>
+
+  <!-- صورة المكان على الخريطة -->
+  <div class="map-modal" id="mapModal" hidden>
+    <div class="map-modal-backdrop" onclick="closeMapModal()"></div>
+    <div class="map-modal-card" id="mapModalCard">
+      <button type="button" class="map-modal-close" onclick="closeMapModal()" aria-label="close">×</button>
+      <img class="map-modal-img" id="mapModalImg" alt="">
+      <div class="map-modal-title" id="mapModalTitle"></div>
+      <div class="map-modal-text" id="mapModalText"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=35"></script>
+  <script src="js/app.js?v=35"></script>
+</body>
+</html>

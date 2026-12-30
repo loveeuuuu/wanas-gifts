@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ونس | اطلب هديتك</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <style>
+    form{max-width:460px;margin:0 auto;padding:24px 18px;display:flex;flex-direction:column;gap:14px}
+    label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+    input,select,textarea{font:inherit;font-weight:400;padding:12px;border-radius:12px;border:1px solid #c9a3b4;background:#fff;color:#2a0f1c;width:100%;box-sizing:border-box}
+    form button{font:inherit;border:0;cursor:pointer;width:100%}
+    #note{text-align:center;min-height:1.6em}
+  </style>
+</head>
+<body>
+  <form id="form">
+    <a href="index.html">→ رجوع للتصميمات</a>
+    <h2>جهز طلبك</h2>
+    <label>التصميم<select name="التصميم" id="design"></select></label>
+    <label>المناسبة<select name="المناسبة"><option>حب وارتباط</option><option>عيد ميلاد</option><option>الفلانتين</option><option>خطوبة</option><option>حاجة تانية</option></select></label>
+    <label>اسمك<input name="اسم المرسل" required></label>
+    <label>اسم اللي الهدية ليه<input name="اسم المستلم" required></label>
+    <label>تاريخ يخصكم<input type="date" name="التاريخ"></label>
+    <label>رسالتك<textarea name="الرسالة" rows="5" placeholder="اكتب كل اللي نفسك تقوله"></textarea></label>
+    <label>ذكريات مهمة (كل واحدة في سطر)<textarea name="الذكريات" rows="4"></textarea></label>
+    <label>كلمة السر (لو التصميم بيحتاج)<input name="كلمة السر"></label>
+    <label>محتاجه إمتى؟<input type="date" name="ميعاد التسليم"></label>
+    <button class="main" type="submit">ابعت الطلب على واتساب</button>
+    <button class="ghost" type="button" id="copy">انسخ الطلب</button>
+    <p id="note">بعد ما تبعت، ابعت الصور والأغاني في نفس المحادثة.</p>
+  </form>
+  <script src="js/config.js?v=6"></script>
+  <script>
+    const form = document.getElementById('form'), select = document.getElementById('design');
+    SHOP.designs.forEach(d => select.add(new Option(d.name)));
+    const wanted = new URLSearchParams(location.search).get('design');
+    if (SHOP.designs.some(d => d.name === wanted)) select.value = wanted;
+    const text = () => 'طلب جديد من ونس ❤️\n' + [...new FormData(form)].filter(x => x[1].trim()).map(x => x[0] + ': ' + x[1].trim()).join('\n');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      location.href = 'https://wa.me/' + SHOP.whatsapp + '?text=' + encodeURIComponent(text());
+    });
+    document.getElementById('copy').addEventListener('click', () => {
+      const note = document.getElementById('note');
+      if (!form.reportValidity()) return;
+      navigator.clipboard.writeText(text()).then(() => note.textContent = 'اتنسخ ✔', () => note.textContent = 'النسخ مش شغال هنا');
+    });
+  </script>
+</body>
+</html>

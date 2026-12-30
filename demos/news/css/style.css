@@ -1,0 +1,51 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Amiri',serif;background:#2b241d;color:#231d16;touch-action:manipulation}
+button{font-family:inherit;color:inherit;border:none;background:none;cursor:pointer}
+button:disabled{opacity:.3}
+h1,h2,h3{font-family:'Lalezar',sans-serif;font-weight:400;line-height:1.4}
+#roll{width:100%;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#f3ead7;transition:opacity .6s,transform .6s}
+#roll.open{opacity:0;transform:scale(1.4)}
+#roll b{font-size:1.8rem}
+.tube{width:260px;height:74px;border-radius:14px;position:relative;transform:rotate(-12deg);background:linear-gradient(#cfc4ae,#fbf5e6 35%,#b9ac92);box-shadow:0 20px 30px rgba(0,0,0,.5);animation:bob 2.4s ease-in-out infinite}
+.tube::before{content:'';position:absolute;inset:14px 24px;background:repeating-linear-gradient(#6c6255 0 3px,transparent 3px 11px);opacity:.45}
+.tube::after{content:'';position:absolute;top:-4px;bottom:-4px;left:46%;width:26px;background:#a3122c;border-radius:4px}
+@keyframes bob{50%{transform:rotate(-7deg) translateY(-14px)}}
+#paper{height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;perspective:1400px}
+#page{flex:1;min-height:0;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 18px 26px;background:radial-gradient(ellipse at 30% 20%,#fbf6e9,#eadfc6);box-shadow:inset 0 0 40px rgba(110,80,30,.25);text-align:center;transform-origin:100% 50%;line-height:1.9;font-size:1.08rem}
+#page.out{animation:out .35s ease-in forwards}
+#page.in{animation:in .35s ease-out}
+@keyframes out{to{transform:rotateY(70deg);opacity:0}}
+@keyframes in{from{transform:rotateY(-40deg);opacity:0}}
+header h1{font-size:2.9rem;border-bottom:4px double #231d16}
+.line{display:flex;justify-content:space-between;font-size:.75rem;border-bottom:1px solid #231d16;margin-bottom:10px}
+.headline{font-size:1.9rem;margin:8px 0;color:#8c1023}
+.section{font-size:1.9rem;border-top:4px double #231d16;border-bottom:1px solid #231d16;margin-bottom:14px}
+figure{cursor:pointer;margin:6px 0}
+figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid #231d16;padding:4px;filter:grayscale(1) contrast(1.1);transition:filter .6s}
+figure.color img{filter:none}
+figcaption{font-size:.8rem;opacity:.75}
+.lead{text-align:justify;margin:6px 0}
+.box{border:2px solid #231d16;outline:1px solid #231d16;outline-offset:3px;padding:10px;margin:14px 4px}
+.grid{columns:2;column-gap:10px}
+.grid figure{break-inside:avoid}
+.grid figure:nth-child(odd) img{aspect-ratio:3/4}
+.hint{font-size:.85rem;opacity:.7}
+.item{text-align:right;border-bottom:1px dashed #8a7b60;padding:12px 0}
+.item small{color:#8c1023}
+.q{text-align:right;font-weight:700;margin-top:12px}
+.a{text-align:right;border-right:3px solid #8c1023;padding-right:10px}
+.ink{padding:10px 26px;margin-top:18px;border:2px solid #231d16;border-radius:4px;font-size:1.1rem;font-weight:700;box-shadow:3px 3px 0 #231d16}
+.scratch{position:relative;width:100%;aspect-ratio:600/220;margin:6px 0 16px;display:flex;align-items:center;justify-content:center;border:2px dashed #8c1023;border-radius:8px}
+.scratch b{font-size:1.4rem;padding:8px}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;touch-action:none}
+.coupons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coupon{border:2px dashed #231d16;padding:12px 6px;font-size:.95rem}
+.coupon.used{opacity:.45;text-decoration:line-through}
+.ad{white-space:pre-line;border:3px double #8c1023;padding:18px;margin-bottom:22px;font-size:1.25rem;font-weight:700}
+.poll{display:flex;justify-content:center;gap:14px;min-height:130px;align-items:flex-start}
+.stamp{font-family:'Lalezar',sans-serif;font-size:2.4rem;color:#b3122c;border:5px solid #b3122c;border-radius:12px;padding:4px 24px;transform:rotate(-9deg);margin-top:20px;animation:slam .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes slam{from{transform:scale(3) rotate(-9deg);opacity:0}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));color:#f3ead7;font-size:.9rem}
+nav button{padding:8px 12px;border:1px solid #f3ead7;border-radius:4px}
